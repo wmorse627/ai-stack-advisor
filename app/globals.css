@@ -4,24 +4,26 @@
 @import "@fontsource-variable/newsreader/wght-italic.css";
 
 /*
-  Design tokens.
-  Two colours carry meaning everywhere on the site: spruce is the tool being
-  reviewed, slate is the tool it is compared against. Marigold is reserved for
-  the one action a page wants (the "Try X" button).
+  Design tokens: blue, gold and gray.
+  Colours are named by the job they do, so the palette can change here without
+  touching any component. Two of them carry meaning everywhere on the site:
+  "brand" (blue) is the tool being reviewed, "rival" (gray) is the tool it is
+  compared against. Gold is reserved for the one action a page wants (the
+  "Try X" button) and the "vs" mark.
 */
 @theme {
-  --color-paper: #f6f8f7;
+  --color-paper: #f5f6f8;
   --color-surface: #ffffff;
-  --color-ink: #17231f;
-  --color-muted: #55655f;
-  --color-line: #d3dcd8;
-  --color-spruce: #0e4d3a;
-  --color-spruce-deep: #0a3a2c;
-  --color-spruce-wash: #e3efea;
-  --color-slate: #3e5673;
-  --color-slate-wash: #e7edf3;
-  --color-marigold: #f4b223;
-  --color-marigold-deep: #dd9c0c;
+  --color-ink: #161b26;
+  --color-muted: #5b6472;
+  --color-line: #d7dbe3;
+  --color-brand: #1a3f95;
+  --color-brand-deep: #0f2a66;
+  --color-brand-wash: #e8eefb;
+  --color-rival: #4a5568;
+  --color-rival-wash: #eceef2;
+  --color-gold: #f5b82e;
+  --color-gold-deep: #d99a0e;
 
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Newsreader Variable", Georgia, "Times New Roman", serif;
@@ -46,13 +48,13 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-marigold-deep);
+  outline: 3px solid var(--color-gold-deep);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 ::selection {
-  background: var(--color-marigold);
+  background: var(--color-gold);
   color: var(--color-ink);
 }
 
@@ -72,7 +74,7 @@ body {
 .article h2,
 .article h3 {
   font-family: var(--font-display);
-  color: var(--color-spruce-deep);
+  color: var(--color-brand-deep);
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -98,14 +100,14 @@ body {
 }
 
 .article a {
-  color: var(--color-spruce);
+  color: var(--color-brand);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
 .article a:hover {
-  color: var(--color-spruce-deep);
+  color: var(--color-brand-deep);
   text-decoration-thickness: 2.5px;
 }
 
@@ -131,11 +133,11 @@ body {
 }
 
 .article li::marker {
-  color: var(--color-spruce);
+  color: var(--color-brand);
 }
 
 .article blockquote {
-  border-left: 3px solid var(--color-spruce);
+  border-left: 3px solid var(--color-brand);
   padding-left: 1.1em;
   color: var(--color-muted);
   font-style: italic;
@@ -143,7 +145,7 @@ body {
 
 .article code {
   font-size: 0.9em;
-  background: var(--color-spruce-wash);
+  background: var(--color-brand-wash);
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
@@ -191,17 +193,24 @@ body {
 }
 
 .article thead th:nth-child(2) {
-  color: var(--color-spruce);
-  box-shadow: inset 0 3px 0 var(--color-spruce);
+  color: var(--color-brand);
+  box-shadow: inset 0 3px 0 var(--color-brand);
 }
 
 .article thead th:nth-child(3) {
-  color: var(--color-slate);
-  box-shadow: inset 0 3px 0 var(--color-slate);
+  color: var(--color-rival);
+  box-shadow: inset 0 3px 0 var(--color-rival);
 }
 
 .article tbody td:first-child {
   font-weight: 600;
   color: var(--color-muted);
   width: 26%;
+}
+
+/* A section heading that opens an article block does not need a rule above it. */
+.article > h2:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 1.5em;
 }

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function DisclosurePage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-[-0.03em] text-spruce-deep sm:text-5xl">
+      <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-[-0.03em] text-brand-deep sm:text-5xl">
         Disclosure and how comparisons are made
       </h1>
       <div className="article mt-8">

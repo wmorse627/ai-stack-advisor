@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ToolLink } from "@/lib/affiliates";
 
 const BUTTON =
-  "inline-flex items-center justify-center rounded-lg bg-marigold px-5 py-3 text-base font-bold text-ink shadow-[0_2px_0_var(--color-marigold-deep)] transition-colors hover:bg-marigold-deep";
+  "inline-flex items-center justify-center rounded-lg bg-gold px-5 py-3 text-base font-bold text-ink shadow-[0_2px_0_var(--color-gold-deep)] transition-colors hover:bg-gold-deep";
 
 function linkProps(link: ToolLink) {
   return {
@@ -42,11 +42,11 @@ export function AffiliateCTA({
   if (!link) return null;
   return (
     <div
-      className="flex flex-col items-start gap-3 rounded-xl border border-spruce/25 bg-spruce-wash px-5 py-5 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col items-start gap-3 rounded-xl border border-brand/25 bg-brand-wash px-5 py-5 sm:flex-row sm:items-center sm:justify-between"
       style={{ fontFamily: "var(--font-display)" }}
     >
       <div>
-        <p className="text-lg font-bold leading-tight text-spruce-deep">{label || defaultLabel}</p>
+        <p className="text-lg font-bold leading-tight text-brand-deep">{label || defaultLabel}</p>
         <p className="mt-1 text-sm text-muted">
           {link.sponsored
             ? "Affiliate link. We may earn a commission if you sign up."
@@ -75,7 +75,7 @@ export function ToolCard({
 }) {
   if (!link) return null;
   return (
-    <div className="rounded-xl bg-spruce p-5 text-white">
+    <div className="rounded-xl bg-brand p-5 text-white">
       <p className="text-sm font-medium text-white/75">Featured in this comparison</p>
       <p className="mt-1 text-2xl font-extrabold leading-tight tracking-tight">{tool}</p>
       {verdict ? <p className="mt-3 text-[0.9375rem] leading-snug text-white/90">{verdict}</p> : null}
@@ -103,7 +103,7 @@ export function MobileToolBar({
 }) {
   if (!link) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-spruce-deep bg-spruce px-4 py-3 lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-deep bg-brand px-4 py-3 lg:hidden">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
         <p className="text-sm font-semibold leading-tight text-white">
           {tool}

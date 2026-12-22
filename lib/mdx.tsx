@@ -23,7 +23,7 @@ function ArticleLink({ href = "", children, ...rest }: ComponentPropsWithoutRef<
   );
 }
 
-function ScrollTable(props: ComponentPropsWithoutRef<"table">) {
+export function ScrollTable(props: ComponentPropsWithoutRef<"table">) {
   return (
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Comparison table">
       <table {...props} />

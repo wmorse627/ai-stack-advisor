@@ -36,7 +36,7 @@ Rules:
 function fallbackCopy(state) {
   return {
     summary: `${state.title}\n\n${state.verdict || state.description}`,
-    image_prompt: `Clean editorial illustration of two software products facing each other, labelled ${state.tool} and ${state.competitor}, split background in deep green and slate blue, flat shapes, no text other than the two names`,
+    image_prompt: `Clean editorial illustration of two software products facing each other, labelled ${state.tool} and ${state.competitor}, split background in deep blue and light gray, flat shapes, no text other than the two names`,
   };
 }
 

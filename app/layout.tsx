@@ -16,17 +16,17 @@ export const metadata: Metadata = {
     title: `${SITE_NAME}: ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
 };
 
 function Wordmark() {
   return (
     <Link href="/" className="group inline-flex items-center gap-2.5" aria-label={`${SITE_NAME} home`}>
       <span aria-hidden className="flex h-7 w-7 overflow-hidden rounded-md">
-        <span className="h-full w-1/2 bg-spruce" />
-        <span className="h-full w-1/2 bg-slate" />
+        <span className="h-full w-1/2 bg-brand" />
+        <span className="h-full w-1/2 bg-rival" />
       </span>
-      <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-spruce-deep sm:text-lg">{SITE_NAME}</span>
+      <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-brand-deep sm:text-lg">{SITE_NAME}</span>
     </Link>
   );
 }
@@ -45,11 +45,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
             <Wordmark />
             <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium sm:gap-7 sm:text-[0.9375rem]">
-              <Link href="/#comparisons" className="hover:text-spruce">
+              <Link href="/#comparisons" className="hover:text-brand">
                 Comparisons
               </Link>
-              <Link href="/#newsletter" className="hover:text-spruce">
-                Newsletter
+              <Link
+                href="/#newsletter"
+                className="rounded-lg bg-brand px-3.5 py-2 font-semibold text-white hover:bg-brand-deep"
+              >
+                Subscribe
               </Link>
             </nav>
           </div>
@@ -72,10 +75,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 the details on the vendor&rsquo;s own pricing page before you buy.
               </p>
               <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium text-ink">
-                <Link href="/disclosure" className="underline underline-offset-4 hover:text-spruce">
+                <Link href="/disclosure" className="underline underline-offset-4 hover:text-brand">
                   Disclosure and how comparisons are made
                 </Link>
-                <a href="/sitemap.xml" className="underline underline-offset-4 hover:text-spruce">
+                <Link href="/terms" className="underline underline-offset-4 hover:text-brand">
+                  Terms
+                </Link>
+                <Link href="/privacy" className="underline underline-offset-4 hover:text-brand">
+                  Privacy
+                </Link>
+                <Link href="/media-kit" className="underline underline-offset-4 hover:text-brand">
+                  Media kit
+                </Link>
+                <a href="/sitemap.xml" className="underline underline-offset-4 hover:text-brand">
                   Sitemap
                 </a>
               </p>

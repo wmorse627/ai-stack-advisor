@@ -34,8 +34,8 @@ export function ComparisonIndex({ posts }: { posts: PostMeta[] }) {
               onClick={() => setActive(category)}
               className={
                 selected
-                  ? "rounded-full border border-spruce bg-spruce px-4 py-1.5 text-sm font-semibold text-white"
-                  : "rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium text-ink hover:border-spruce hover:text-spruce"
+                  ? "rounded-full border border-brand bg-brand px-4 py-1.5 text-sm font-semibold text-white"
+                  : "rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium text-ink hover:border-brand hover:text-brand"
               }
             >
               {category}
@@ -57,11 +57,11 @@ export function ComparisonIndex({ posts }: { posts: PostMeta[] }) {
               className="group grid gap-x-8 gap-y-2 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:items-baseline"
             >
               <h3 className="text-2xl font-bold leading-tight tracking-tight">
-                <span className="text-spruce group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                <span className="text-brand group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                   {post.tool}
                 </span>{" "}
                 <span className="text-base font-medium text-muted">vs</span>{" "}
-                <span className="text-slate">{post.competitor}</span>
+                <span className="text-rival">{post.competitor}</span>
               </h3>
               <p className="font-body text-[1.0625rem] leading-snug text-ink/85" style={{ fontFamily: "var(--font-body)" }}>
                 {post.verdict}

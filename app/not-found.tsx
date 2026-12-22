@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-24 sm:px-8">
-      <h1 className="text-4xl font-extrabold tracking-tight text-spruce-deep">
+      <h1 className="text-4xl font-extrabold tracking-tight text-brand-deep">
         That page does not exist
       </h1>
       <p className="mt-4 text-xl text-ink/85" style={{ fontFamily: "var(--font-body)" }}>
@@ -11,7 +11,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/#comparisons"
-        className="mt-8 inline-block font-bold text-spruce underline decoration-2 underline-offset-4"
+        className="mt-8 inline-block font-bold text-brand underline decoration-2 underline-offset-4"
       >
         Browse all comparisons
       </Link>

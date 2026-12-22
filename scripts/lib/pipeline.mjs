@@ -171,18 +171,19 @@ Competitor: ${item.competitor_name}
 Category: ${item.category}
 Today's date: ${new Date().toISOString().slice(0, 10)}
 
-Length: about ${TARGET_WORDS} words (between 1,700 and 2,000).
+Length: about ${TARGET_WORDS} words (between 1,700 and 2,100).
 
 Required structure, in this order, using ## for sections and ### for subsections:
-1. A two or three paragraph introduction that uses the target phrase naturally. No heading.
+1. A two or three paragraph introduction that uses the target phrase naturally. No heading. Open with the buyer's actual dilemma or the single most decisive difference between the two tools, not with background on what the category is.
 2. "## The short answer" with one paragraph for each tool saying who should pick it, followed by an <AffiliateCTA label="..." /> line.
 3. "## ${item.name} vs ${item.competitor_name} at a glance" containing one Markdown table with the columns: (blank) | ${item.name} | ${item.competitor_name}. Six to ten rows covering starting price, free plan or trial, and the features that differ most.
 4. "## Pricing in detail" with a ### subsection per tool listing current plans and prices from the research.
 5. "## Features compared" with three to five ### subsections on the differences that matter for this category.
 6. "## What reviewers say" summarising commonly reported pros and cons for each tool, naming the review sites.
-7. "## Who should choose ${item.name}" as a short bullet list, followed by an <AffiliateCTA label="..." /> line.
-8. "## Who should choose ${item.competitor_name}" as a short bullet list.
+7. "## Who should choose ${item.name}" as a list of three or four bullets, followed by an <AffiliateCTA label="..." /> line. Each bullet names one kind of buyer in at most 16 words, as a phrase that completes "${item.name} is the better pick for..." (for example "Solo creators selling courses on a tight budget"). No full sentences and no closing full stop. The site shows the first three in a summary box at the top of the page, so put the strongest first.
+8. "## Who should choose ${item.competitor_name}" as a list of three or four bullets in the same form.
 9. "## Verdict" with a clear recommendation for each kind of buyer, followed by a final <AffiliateCTA label="..." /> line.
+10. "## Frequently asked questions" with four ### subsections. Each heading is a question a buyer would type into a search engine about these two tools (for example about price, a free plan, switching, or which is easier to learn). Answer each in two or three sentences using only the research.
 
 Use exactly three <AffiliateCTA label="..." /> lines. Each label should say what the reader gets (for example a free plan or trial), and must only promise a free plan or free trial if the research confirms one exists.
 

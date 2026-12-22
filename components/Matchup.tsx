@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/site";
 
 /**
  * The site's signature element: a comparison shown as two halves of one panel,
- * the reviewed tool on spruce and its rival on slate, joined by a "vs" token.
+ * the reviewed tool on brand and its rival on rival, joined by a "vs" token.
  */
 export function Matchup({ post, size = "lead" }: { post: PostMeta; size?: "lead" | "compact" }) {
   const lead = size === "lead";
@@ -17,17 +17,17 @@ export function Matchup({ post, size = "lead" }: { post: PostMeta; size?: "lead"
     <article className="overflow-hidden rounded-2xl border border-line bg-surface">
       <Link href={`/posts/${post.slug}`} className="group block" aria-label={post.title}>
         <div className="relative grid sm:grid-cols-2">
-          <div className={`bg-spruce text-white ${pad}`}>
+          <div className={`bg-brand text-white ${pad}`}>
             <p className="text-sm font-medium text-white/75">Reviewed</p>
             <p className={`mt-2 break-words ${name}`}>{post.tool}</p>
           </div>
-          <div className={`bg-slate-wash text-slate sm:text-right ${pad}`}>
-            <p className="text-sm font-medium text-slate/80">Compared against</p>
+          <div className={`bg-rival-wash text-rival sm:text-right ${pad}`}>
+            <p className="text-sm font-medium text-rival/80">Compared against</p>
             <p className={`mt-2 break-words ${name}`}>{post.competitor}</p>
           </div>
           <span
             aria-hidden
-            className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-marigold font-extrabold text-ink ring-4 ring-surface ${
+            className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold font-extrabold text-ink ring-4 ring-surface ${
               lead ? "h-14 w-14 text-lg sm:h-16 sm:w-16 sm:text-xl" : "h-11 w-11 text-sm"
             }`}
           >
@@ -51,7 +51,7 @@ export function Matchup({ post, size = "lead" }: { post: PostMeta; size?: "lead"
               {post.readingMinutes} min read
             </p>
           </div>
-          <span className="text-base font-bold text-spruce underline decoration-2 underline-offset-4 group-hover:text-spruce-deep">
+          <span className="text-base font-bold text-brand underline decoration-2 underline-offset-4 group-hover:text-brand-deep">
             Read the comparison
           </span>
         </div>

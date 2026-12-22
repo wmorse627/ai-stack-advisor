@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type State =
   | { kind: "idle" }
@@ -8,9 +8,12 @@ type State =
   | { kind: "subscribed" }
   | { kind: "error"; message: string };
 
-export function NewsletterForm() {
+/** `tone` matches the background the form sits on: "dark" for the brand band, "light" for page and article backgrounds. */
+export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const id = useId();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
+  const dark = tone === "dark";
 
   async function subscribe(event: React.FormEvent) {
     event.preventDefault();
@@ -38,20 +41,25 @@ export function NewsletterForm() {
 
   if (state.kind === "subscribed") {
     return (
-      <p role="status" className="rounded-lg bg-white/10 px-4 py-3 text-base font-semibold text-white">
+      <p
+        role="status"
+        className={`rounded-lg px-4 py-3 text-base font-semibold ${
+          dark ? "bg-white/10 text-white" : "bg-brand-wash text-brand-deep"
+        }`}
+      >
         Subscribed. The next comparison will land in your inbox.
       </p>
     );
   }
 
   return (
-    <form onSubmit={subscribe} noValidate={false}>
-      <label htmlFor="newsletter-email" className="block text-sm font-medium text-white/85">
+    <form onSubmit={subscribe}>
+      <label htmlFor={id} className={`block text-sm font-medium ${dark ? "text-white/85" : "text-muted"}`}>
         Email address
       </label>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <input
-          id="newsletter-email"
+          id={id}
           type="email"
           name="email"
           required
@@ -59,22 +67,26 @@ export function NewsletterForm() {
           placeholder="you@company.com"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-white/30 bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70"
+          className={`min-w-0 flex-1 rounded-lg border bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 ${
+            dark ? "border-white/30" : "border-line"
+          }`}
         />
         <button
           type="submit"
           disabled={state.kind === "sending"}
-          className="rounded-lg bg-marigold px-6 py-3 text-base font-bold text-ink shadow-[0_2px_0_var(--color-marigold-deep)] hover:bg-marigold-deep disabled:opacity-70"
+          className="rounded-lg bg-gold px-6 py-3 text-base font-bold text-ink shadow-[0_2px_0_var(--color-gold-deep)] hover:bg-gold-deep disabled:opacity-70"
         >
           {state.kind === "sending" ? "Subscribing" : "Subscribe"}
         </button>
       </div>
       {state.kind === "error" ? (
-        <p role="alert" className="mt-3 text-sm font-medium text-white">
+        <p role="alert" className={`mt-3 text-sm font-medium ${dark ? "text-white" : "text-ink"}`}>
           {state.message}
         </p>
       ) : (
-        <p className="mt-3 text-sm text-white/70">One email per new comparison. Unsubscribe any time.</p>
+        <p className={`mt-3 text-sm ${dark ? "text-white/70" : "text-muted"}`}>
+          One email per new comparison. Unsubscribe any time.
+        </p>
       )}
     </form>
   );
