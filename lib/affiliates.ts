@@ -10,6 +10,9 @@ export type Affiliate = {
   target_keyword: string;
   competitor_name: string;
   status: string;
+  /** Set on items added by scripts/refill-queue.mjs; the original 15 use data/official-sites.json. */
+  official_url?: string;
+  competitor_url?: string;
 };
 
 export type ToolLink = {
@@ -45,7 +48,7 @@ export function resolveToolLink(id: string | undefined): ToolLink | null {
   if (isHttpUrl(affiliate.affiliate_url)) {
     return { href: affiliate.affiliate_url, sponsored: true };
   }
-  const official = sites[affiliate.id];
+  const official = affiliate.official_url || sites[affiliate.id];
   return isHttpUrl(official) ? { href: official, sponsored: false } : null;
 }
 

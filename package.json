@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "engine:publish": "node scripts/auto-publish.mjs",
-    "engine:distribute": "node scripts/distribute.mjs"
+    "engine:distribute": "node scripts/distribute.mjs",
+    "engine:refresh": "node scripts/refresh-post.mjs",
+    "engine:refill": "node scripts/refill-queue.mjs",
+    "engine:link": "node scripts/set-link.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.24.0",

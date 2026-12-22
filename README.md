@@ -9,13 +9,21 @@ To put it live, follow [DEPLOY.md](DEPLOY.md).
 ## Layout
 
 ```
-data/affiliates.json            The queue: 15 tools, their affiliate links and status
-data/official-sites.json        Vendor websites, used until an affiliate link is set
+data/affiliates.json            The queue: tools, their affiliate links and status
+data/official-sites.json        Websites of the original 15 tools
+data/competitor-sites.json      Websites of their competitors
 content/posts/*.mdx             Published comparisons (frontmatter + Markdown)
-scripts/auto-publish.mjs        Research (Tavily) -> write (Claude) -> validate -> save
+scripts/auto-publish.mjs        Publish the next queued comparison
+scripts/refresh-post.mjs        Re-research the oldest post that is due
+scripts/refill-queue.mjs        Add new comparisons when the queue runs low
 scripts/distribute.mjs          Social summary (Claude) -> SOCIAL_WEBHOOK_URL
-scripts/lib/engine.mjs          Shared helpers for the two scripts
-.github/workflows/daily-engine.yml   Runs the pipeline daily and on demand
+scripts/alert.mjs               Send a message to ALERT_WEBHOOK_URL
+scripts/set-link.mjs            Set a tool's affiliate link by name
+scripts/lib/pipeline.mjs        Vendor-first research -> write -> fact check
+scripts/lib/engine.mjs          Shared helpers (search, Claude, files, alerts)
+.github/workflows/daily-engine.yml    One new post a day
+.github/workflows/refresh-posts.yml   One refreshed post a week
+.github/workflows/refill-queue.yml    Weekly queue top-up
 app/page.tsx                    Homepage: featured comparisons, category filter, newsletter
 app/posts/[slug]/page.tsx       Article page: table of contents, sticky CTA, SEO metadata
 app/sitemap.ts, app/robots.ts   sitemap.xml and robots.txt
@@ -42,6 +50,7 @@ keyword: "Tool vs Rival"
 affiliateId: "2"            # id in data/affiliates.json; decides where buttons go
 ctaLabel: "Try Tool free"   # optional button text
 featured: true              # optional; pins the post to the top of the homepage
+locked: true                # optional; the weekly refresh will not rewrite this post
 ---
 ```
 
