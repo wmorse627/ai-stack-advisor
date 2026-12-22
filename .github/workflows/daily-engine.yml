@@ -1,0 +1,78 @@
+name: Daily Engine
+
+# Publishes one queued comparison per run:
+# research -> write -> check the site still builds -> commit to main -> share.
+# Vercel deploys the new post when the commit lands on main.
+
+on:
+  schedule:
+    # 14:00 UTC every day (8:00 am US Central in winter, 9:00 am in summer).
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-engine
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: ${{ secrets.SITE_URL }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Research and write the next comparison
+        id: publish
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: node scripts/auto-publish.mjs
+
+      # A post that breaks the build would take the live site's next deploy
+      # down with it, so nothing is committed unless the build passes.
+      - name: Check the site still builds
+        if: steps.publish.outputs.published == 'true'
+        run: npm run build
+
+      - name: Commit and push the new post
+        if: steps.publish.outputs.published == 'true'
+        env:
+          POST_TITLE: ${{ steps.publish.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/posts data/affiliates.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Publish: ${POST_TITLE}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      # Runs after the push so the link in the social post points at a page
+      # that is already deploying. Skips itself if SOCIAL_WEBHOOK_URL is unset.
+      - name: Share the new post
+        if: steps.publish.outputs.published == 'true'
+        env:
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+        run: node scripts/distribute.mjs

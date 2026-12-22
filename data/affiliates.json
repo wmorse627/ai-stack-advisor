@@ -1,0 +1,17 @@
+[
+  { "id": "1", "name": "Systeme.io", "slug": "systeme-io-vs-clickfunnels", "category": "Funnels & Marketing", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Systeme.io vs ClickFunnels", "competitor_name": "ClickFunnels", "status": "queued" },
+  { "id": "2", "name": "Jasper AI", "slug": "jasper-ai-vs-copy-ai", "category": "AI Writing", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Jasper AI vs Copy.ai", "competitor_name": "Copy.ai", "status": "queued" },
+  { "id": "3", "name": "AdCreative.ai", "slug": "adcreative-ai-vs-canva", "category": "AI Design & Ads", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "AdCreative.ai vs Canva", "competitor_name": "Canva", "status": "queued" },
+  { "id": "4", "name": "MeetGeek", "slug": "meetgeek-vs-otter-ai", "category": "AI Productivity", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "MeetGeek vs Otter.ai", "competitor_name": "Otter.ai", "status": "queued" },
+  { "id": "5", "name": "Reclaim.ai", "slug": "reclaim-ai-vs-motion", "category": "AI Productivity", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Reclaim.ai vs Motion", "competitor_name": "Motion", "status": "queued" },
+  { "id": "6", "name": "Gamma", "slug": "gamma-ai-vs-beautiful-ai", "category": "AI Presentations", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Gamma AI vs Beautiful.ai", "competitor_name": "Beautiful.ai", "status": "queued" },
+  { "id": "7", "name": "Castmagic", "slug": "castmagic-vs-descript", "category": "AI Audio & Content", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Castmagic vs Descript", "competitor_name": "Descript", "status": "queued" },
+  { "id": "8", "name": "Webflow", "slug": "webflow-vs-framer", "category": "Website Builders", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Webflow vs Framer", "competitor_name": "Framer", "status": "queued" },
+  { "id": "9", "name": "ActiveCampaign", "slug": "activecampaign-vs-mailchimp", "category": "Email & CRM", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "ActiveCampaign vs Mailchimp", "competitor_name": "Mailchimp", "status": "queued" },
+  { "id": "10", "name": "GetResponse", "slug": "getresponse-vs-constant-contact", "category": "Email & CRM", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "GetResponse vs Constant Contact", "competitor_name": "Constant Contact", "status": "queued" },
+  { "id": "11", "name": "Mangools", "slug": "mangools-vs-ahrefs", "category": "SEO Tools", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Mangools vs Ahrefs", "competitor_name": "Ahrefs", "status": "queued" },
+  { "id": "12", "name": "ContentStudio", "slug": "contentstudio-vs-hootsuite", "category": "Social Media", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "ContentStudio vs Hootsuite", "competitor_name": "Hootsuite", "status": "queued" },
+  { "id": "13", "name": "SocialBee", "slug": "socialbee-vs-buffer", "category": "Social Media", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "SocialBee vs Buffer", "competitor_name": "Buffer", "status": "queued" },
+  { "id": "14", "name": "LearnWorlds", "slug": "learnworlds-vs-teachable", "category": "Course Platforms", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "LearnWorlds vs Teachable", "competitor_name": "Teachable", "status": "queued" },
+  { "id": "15", "name": "ClickFunnels", "slug": "clickfunnels-vs-kartra", "category": "Funnels & Marketing", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "ClickFunnels vs Kartra", "competitor_name": "Kartra", "status": "queued" }
+]
