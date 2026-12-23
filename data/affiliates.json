@@ -1,7 +1,7 @@
 [
   { "id": "1", "name": "Systeme.io", "slug": "systeme-io-vs-clickfunnels", "category": "Funnels & Marketing", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Systeme.io vs ClickFunnels", "competitor_name": "ClickFunnels", "status": "published" },
   { "id": "2", "name": "Jasper AI", "slug": "jasper-ai-vs-copy-ai", "category": "AI Writing", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Jasper AI vs Copy.ai", "competitor_name": "Copy.ai", "status": "published" },
-  { "id": "3", "name": "AdCreative.ai", "slug": "adcreative-ai-vs-canva", "category": "AI Design & Ads", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "AdCreative.ai vs Canva", "competitor_name": "Canva", "status": "queued" },
+  { "id": "3", "name": "AdCreative.ai", "slug": "adcreative-ai-vs-canva", "category": "AI Design & Ads", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "AdCreative.ai vs Canva", "competitor_name": "Canva", "status": "published" },
   { "id": "4", "name": "MeetGeek", "slug": "meetgeek-vs-otter-ai", "category": "AI Productivity", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "MeetGeek vs Otter.ai", "competitor_name": "Otter.ai", "status": "queued" },
   { "id": "5", "name": "Reclaim.ai", "slug": "reclaim-ai-vs-motion", "category": "AI Productivity", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Reclaim.ai vs Motion", "competitor_name": "Motion", "status": "queued" },
   { "id": "6", "name": "Gamma", "slug": "gamma-ai-vs-beautiful-ai", "category": "AI Presentations", "affiliate_url": "YOUR_LINK_HERE", "target_keyword": "Gamma AI vs Beautiful.ai", "competitor_name": "Beautiful.ai", "status": "queued" },
